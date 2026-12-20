@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Data Cleaner — clean messy CSV files in your browser</title>
+  <meta name="description" content="Free, client-side CSV cleaner: remove duplicates, trim whitespace, drop empty rows and columns, profile columns and download a clean file. No upload, no server.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>CSV Data Cleaner</h1>
+    <p>Clean messy CSV files in your browser. 100% local — your data never leaves this page.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a CSV file">
+        <p><strong>Drop a CSV file here</strong> or click to choose</p>
+        <p class="hint">Supports comma, semicolon and tab separated files</p>
+        <input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv" hidden>
+      </div>
+      <button id="sample-btn" class="btn ghost" type="button">Try sample data</button>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section id="results" hidden>
+      <div class="card">
+        <h2>Issues found <span id="file-name" class="muted"></span></h2>
+        <div id="issues" class="chips"></div>
+      </div>
+
+      <div class="card">
+        <h2>Cleaning options</h2>
+        <div class="actions">
+          <label><input type="checkbox" data-action="trim" checked> Trim whitespace</label>
+          <label><input type="checkbox" data-action="dropEmptyRows" checked> Remove empty rows</label>
+          <label><input type="checkbox" data-action="dropDuplicates" checked> Remove duplicate rows</label>
+          <label><input type="checkbox" data-action="dropEmptyColumns" checked> Drop empty columns</label>
+          <label><input type="checkbox" data-action="normalizeHeaders" checked> Normalize headers</label>
+        </div>
+        <div id="stats" class="stats"></div>
+      </div>
+
+      <div class="card">
+        <h2>Column profile</h2>
+        <div class="table-wrap">
+          <table id="profile">
+            <thead>
+              <tr><th>Column</th><th>Type</th><th>Missing</th><th>Unique</th><th>Min</th><th>Max</th><th>Avg</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <h2>Preview</h2>
+          <button id="download-btn" class="btn" type="button">Download cleaned CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table id="preview"><thead></thead><tbody></tbody></table>
+        </div>
+        <p id="preview-note" class="hint"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built with vanilla JavaScript · no libraries · no server</footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
